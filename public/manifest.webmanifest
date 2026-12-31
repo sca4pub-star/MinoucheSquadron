@@ -1,0 +1,50 @@
+{
+  "name": "Whisker Squadron — A Feline Space Odyssey",
+  "short_name": "Whisker Squadron",
+  "description": "Captain Tortie vs. the Mouse Marauders: an elegant ink-and-gold space shooter. Score, levels, keyboard and touch controls, offline-ready.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0e20",
+  "theme_color": "#0a0e20",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Begin the Hunt",
+      "short_name": "Play",
+      "description": "Launch Whisker Squadron immediately",
+      "url": "./?action=play",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
