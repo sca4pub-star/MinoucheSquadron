@@ -1,0 +1,40 @@
+name: Unzip all zip files
+
+on:
+  workflow_dispatch:          # run manually from the Actions tab
+  push:
+    paths:
+      - '**.zip'              # run when a zip file is pushed
+
+permissions:
+  contents: write             # needed to commit the extracted files
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Extract zip files
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Extract every archive into the repository root
+          find . -type f -iname '*.zip' -not -path './.git/*' -print0 |
+          while IFS= read -r -d '' file; do
+            echo "Extracting $file -> repository root"
+            unzip -o -q "$file" -d .
+          done
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit"
+          else
+            git commit -m "Unzip archives"
+            git push
+          fi
